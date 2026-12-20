@@ -4,7 +4,9 @@ Daily attendance forecasting for **PortAventura World** (or **Tivoli Gardens**) 
 interactive dashboard that treats the **last 30 operating days of the dataset as a live
 forecast**: the model never sees them during training.
 
-**The model** is an equal-weight blend of three diverse learners — LightGBM (L1
+**The model** is the XGBoost regressor in [`notebooks/ThemePark_Attendance_XGBoost_with_Flight_Features.ipynb`](notebooks/ThemePark_Attendance_XGBoost_with_Flight_Features.ipynb): that notebook holds the forecasting analysis, its flight-volume features and its results, and it is the model the portfolio describes.
+
+**The dashboard build** (`src/build_dashboard.py`) uses an equal-weight blend of three diverse learners — LightGBM (L1
 objective), a one-hot Ridge regression, and a random forest — on a log1p target.
 The blend was selected by rolling-origin cross-validation inside the training
 period (4 × 30-day folds; the dashboard holdout was never touched during
@@ -15,7 +17,7 @@ corrections, and same-weekday-average blending (all hurt out-of-fold MAE). The
 80% planning band pools out-of-fold forecast ratios from recent rolling folds
 *and* same-season folds in prior years, taking the wider arm — forecast error
 is seasonally heteroskedastic, and a staffing band should fail toward
-over-coverage. (The original XGBoost analysis lives on in the notebook.)
+over-coverage.
 
 **Live dashboard:** deploys to Vercel as a static page — `public/index.html` (a synthetic demo build ships with the repo so the deployment works before any downloads).
 
